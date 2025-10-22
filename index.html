@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ShadowTech Pro | Email Sender</title>
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0078ff, #00c6ff);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+  }
+  .container {
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+  }
+  h2 { color: #0078ff; margin-bottom: 20px; }
+  input, button {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 8px;
+  }
+  input { background: #f0f0f0; }
+  button {
+    background: #0078ff;
+    color: #fff;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+  button:hover { background: #005fcc; }
+  .success { color: green; margin-top: 15px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>ShadowTech Pro Email Sender</h2>
+  <form id="emailForm" method="POST" action="send_mail.php">
+    <input type="text" name="username" placeholder="Admin" required />
+    <input type="text" name="recipient_name" placeholder="Recipient Name" />
+    <input type="email" name="email" placeholder="Recipient Email" required />
+    <button type="submit">Send Message</button>
+  </form>
+  <div id="response"></div>
+</div>
+
+<script>
+  const form = document.getElementById('emailForm');
+  const responseDiv = document.getElementById('response');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    responseDiv.innerHTML = "Sending...";
+    const formData = new FormData(form);
+
+    const res = await fetch('send_mail.php', {
+      method: 'POST',
+      body: formData
+    });
+    const text = await res.text();
+    responseDiv.innerHTML = `<p class="success">${text}</p>`;
+    form.reset();
+  });
+</script>
+</body>
+</html>
